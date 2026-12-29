@@ -1,0 +1,469 @@
+"use client";
+
+import * as React from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import * as Dialog from "@radix-ui/react-dialog";
+import * as Accordion from "@radix-ui/react-accordion";
+import {
+  ChevronDown,
+  Menu,
+  X,
+  ArrowRight,
+  Globe,
+  Layers,
+  Cpu,
+  Cloud,
+  ShoppingBag,
+  Smartphone,
+  Compass,
+  Blocks,
+} from "lucide-react";
+import { Container } from "@/components/ui/Container";
+import { Button } from "@/components/ui/Button";
+import { cn } from "@/lib/utils";
+import type { ServiceItem } from "@/content/types";
+
+interface HeaderProps {
+  services: ServiceItem[];
+}
+
+const SERVICE_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+  "web-engineering": Globe,
+  "saas-product-engineering": Layers,
+  "ai-automation": Cpu,
+  "cloud-devops": Cloud,
+  "ecommerce-dashboards": ShoppingBag,
+  "mobile-apps": Smartphone,
+  "product-design": Compass,
+  "custom-software": Blocks,
+};
+
+export function Header({ services }: HeaderProps) {
+  const pathname = usePathname();
+  const reduced = useReducedMotion();
+  const [scrolled, setScrolled] = React.useState(false);
+  const [activeMenu, setActiveMenu] = React.useState<"capabilities" | "about" | null>(null);
+  const [mobileOpen, setMobileOpen] = React.useState(false);
+
+  const headerRef = React.useRef<HTMLElement>(null);
+  const capabilitiesTriggerRef = React.useRef<HTMLButtonElement>(null);
+  const aboutTriggerRef = React.useRef<HTMLButtonElement>(null);
+
+  React.useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  React.useEffect(() => {
+    if (!activeMenu) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        const refToFocus =
+          activeMenu === "capabilities"
+            ? capabilitiesTriggerRef
+            : aboutTriggerRef;
+        setActiveMenu(null);
+        refToFocus.current?.focus();
+      }
+    };
+
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        headerRef.current &&
+        !headerRef.current.contains(event.target as Node)
+      ) {
+        setActiveMenu(null);
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [activeMenu]);
+
+  const closeAllMenus = () => {
+    setActiveMenu(null);
+    setMobileOpen(false);
+  };
+
+  return (
+    <header
+      ref={headerRef}
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 transition-all duration-300 ease-[var(--ease-editorial)]",
+        scrolled ? "px-3 pt-3 sm:px-6" : "px-[36px] pt-[36px]"
+      )}
+    >
+      {/* Floating outer container — transparent inside hero initially, glassy pill on scroll */}
+      <div
+        className={cn(
+          "mx-auto flex items-center justify-between gap-4 transition-all duration-300 ease-[var(--ease-editorial)]",
+          scrolled
+            ? "h-[64px] max-w-[1360px] rounded-full border border-white/15 bg-[#101014]/75 px-3 shadow-[0_12px_40px_rgba(0,0,0,0.45)] backdrop-blur-2xl sm:px-4"
+            : "h-[68px] max-w-[1400px] rounded-full border border-transparent bg-transparent px-1 sm:px-2"
+        )}
+      >
+        {/* Left: Circular Menu Button + Bold DVCT Wordmark */}
+        <div className="flex items-center gap-3.5 sm:gap-5">
+          <Dialog.Root open={mobileOpen} onOpenChange={setMobileOpen}>
+            <Dialog.Trigger asChild>
+              <button
+                type="button"
+                aria-label="Open menu drawer"
+                className={cn(
+                  "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-all duration-200 cursor-pointer",
+                  scrolled
+                    ? "bg-white/95 text-[#0A0A0C] shadow-sm hover:bg-white"
+                    : "bg-white text-[#0A0A0C] shadow-[0_0_0_4px_rgba(255,255,255,0.14)] hover:scale-105"
+                )}
+              >
+                <Menu className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </Dialog.Trigger>
+
+            <Dialog.Portal>
+              <Dialog.Overlay className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm" />
+              <Dialog.Content
+                aria-label="Navigation drawer"
+                className="fixed inset-y-0 left-0 z-50 flex w-full max-w-[400px] flex-col border-r border-white/12 bg-[#0A0A0C] text-white shadow-2xl focus:outline-none"
+              >
+                <div className="flex h-[76px] items-center justify-between border-b border-white/10 px-6">
+                  <Dialog.Title className="font-heading text-[24px] font-extrabold tracking-[-0.04em] text-[var(--color-accent)]">
+                    DVCT
+                  </Dialog.Title>
+                  <Dialog.Close asChild>
+                    <button
+                      type="button"
+                      aria-label="Close navigation menu"
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white hover:border-[var(--color-accent)] cursor-pointer"
+                    >
+                      <X className="h-5 w-5" aria-hidden="true" />
+                    </button>
+                  </Dialog.Close>
+                </div>
+
+                <nav
+                  aria-label="Drawer navigation"
+                  className="flex-1 overflow-y-auto px-6 py-6"
+                >
+                  <Accordion.Root
+                    type="single"
+                    collapsible
+                    className="border-b border-white/10"
+                  >
+                    <Accordion.Item value="capabilities">
+                      <Accordion.Header>
+                        <Accordion.Trigger className="group flex min-h-[50px] w-full items-center justify-between py-3 font-heading text-[18px] font-semibold text-white cursor-pointer">
+                          <span>What we do</span>
+                          <ChevronDown
+                            className="h-5 w-5 text-[var(--color-accent)] transition-transform duration-200 group-data-[state=open]:rotate-180"
+                            aria-hidden="true"
+                          />
+                        </Accordion.Trigger>
+                      </Accordion.Header>
+                      <Accordion.Content className="pb-4">
+                        <ul className="space-y-1">
+                          <li>
+                            <Link
+                              href="/services"
+                              onClick={closeAllMenus}
+                              className="block rounded-xl px-3 py-2 font-body text-[15px] font-semibold text-[var(--color-accent-coral)]"
+                            >
+                              All capabilities
+                            </Link>
+                          </li>
+                          {services.map((service) => (
+                            <li key={service.id}>
+                              <Link
+                                href={`/services/${service.slug}`}
+                                onClick={closeAllMenus}
+                                className="block rounded-xl px-3 py-2 font-body text-[15px] text-[var(--color-muted-dark)] hover:bg-white/5 hover:text-white"
+                              >
+                                {service.title}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </Accordion.Content>
+                    </Accordion.Item>
+                  </Accordion.Root>
+
+                  <ul className="divide-y divide-white/10">
+                    {[
+                      { label: "Work", href: "/work" },
+                      { label: "Technologies", href: "/technologies" },
+                      { label: "About us", href: "/about" },
+                      { label: "Contact", href: "/contact" },
+                    ].map((item) => (
+                      <li key={item.href}>
+                        <Link
+                          href={item.href}
+                          onClick={closeAllMenus}
+                          className="flex min-h-[54px] items-center font-heading text-[18px] font-semibold text-white hover:text-[var(--color-accent-coral)]"
+                        >
+                          {item.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-8 border-t border-white/10 pt-6">
+                    <p className="font-body text-[12px] text-[var(--color-muted-dark)]">
+                      DV Communication &amp; Technology
+                      <br />
+                      A technology division of Digital Vigyapan
+                    </p>
+                  </div>
+                </nav>
+              </Dialog.Content>
+            </Dialog.Portal>
+          </Dialog.Root>
+
+          <Link
+            href="/"
+            onClick={closeAllMenus}
+            className="font-heading text-[24px] font-extrabold tracking-[-0.05em] text-white transition-opacity hover:opacity-90"
+            aria-label="DVCT — DV Communication & Technology home"
+          >
+            DV<span className="text-[var(--color-accent)]">CT</span>
+          </Link>
+        </div>
+
+        {/* Center: Sleek Frosted Glass Pill Navigation Bar */}
+        <nav
+          aria-label="Primary navigation"
+          className="hidden items-center gap-1 rounded-full border border-white/35 bg-white/80 px-2 py-1.5 shadow-sm backdrop-blur-xl lg:flex"
+        >
+          <button
+            ref={capabilitiesTriggerRef}
+            type="button"
+            aria-expanded={activeMenu === "capabilities"}
+            aria-controls="mega-menu-capabilities"
+            onClick={() =>
+              setActiveMenu((prev) =>
+                prev === "capabilities" ? null : "capabilities"
+              )
+            }
+            className={cn(
+              "inline-flex h-9 items-center gap-1 rounded-full px-4 font-body text-[14px] font-semibold transition-colors cursor-pointer",
+              activeMenu === "capabilities" || pathname.startsWith("/services")
+                ? "bg-[#0A0A0C] text-white"
+                : "text-[#0A0A0C] hover:bg-black/8"
+            )}
+          >
+            Capabilities
+            <ChevronDown
+              className={cn(
+                "h-3.5 w-3.5 transition-transform duration-200",
+                activeMenu === "capabilities" && "rotate-180"
+              )}
+              aria-hidden="true"
+            />
+          </button>
+
+          <Link
+            href="/work"
+            onClick={closeAllMenus}
+            className={cn(
+              "inline-flex h-9 items-center rounded-full px-4 font-body text-[14px] font-semibold transition-colors",
+              pathname.startsWith("/work")
+                ? "bg-[#0A0A0C] text-white"
+                : "text-[#0A0A0C] hover:bg-black/8"
+            )}
+          >
+            Work
+          </Link>
+
+          <Link
+            href="/technologies"
+            onClick={closeAllMenus}
+            className={cn(
+              "inline-flex h-9 items-center rounded-full px-4 font-body text-[14px] font-semibold transition-colors",
+              pathname.startsWith("/technologies")
+                ? "bg-[#0A0A0C] text-white"
+                : "text-[#0A0A0C] hover:bg-black/8"
+            )}
+          >
+            Technologies
+          </Link>
+
+          <button
+            ref={aboutTriggerRef}
+            type="button"
+            aria-expanded={activeMenu === "about"}
+            aria-controls="mega-menu-about"
+            onClick={() =>
+              setActiveMenu((prev) => (prev === "about" ? null : "about"))
+            }
+            className={cn(
+              "inline-flex h-9 items-center gap-1 rounded-full px-4 font-body text-[14px] font-semibold transition-colors cursor-pointer",
+              activeMenu === "about" || pathname.startsWith("/about")
+                ? "bg-[#0A0A0C] text-white"
+                : "text-[#0A0A0C] hover:bg-black/8"
+            )}
+          >
+            About
+            <ChevronDown
+              className={cn(
+                "h-3.5 w-3.5 transition-transform duration-200",
+                activeMenu === "about" && "rotate-180"
+              )}
+              aria-hidden="true"
+            />
+          </button>
+        </nav>
+
+        {/* Right: Framed Glassy Dark Pill CTA */}
+        <div className="rounded-full border border-white/25 bg-white/10 p-1 backdrop-blur-md">
+          <Button
+            href="/contact"
+            size="sm"
+            className="h-9 bg-[#0A0A0C] px-5 text-[13px] text-white hover:bg-[var(--color-accent)]"
+          >
+            <span>Discuss a project</span>
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Button>
+        </div>
+      </div>
+
+      {/* Full-Width Rounded Mega Menu Panel */}
+      <AnimatePresence>
+        {activeMenu === "capabilities" ? (
+          <motion.div
+            id="mega-menu-capabilities"
+            role="region"
+            aria-label="Capabilities mega menu"
+            initial={reduced ? undefined : { opacity: 0, y: -10, scale: 0.99 }}
+            animate={reduced ? undefined : { opacity: 1, y: 0, scale: 1 }}
+            exit={reduced ? undefined : { opacity: 0, y: -10, scale: 0.99 }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            className="mx-auto mt-3 hidden max-w-[1320px] rounded-3xl border border-white/15 bg-[#0E0E12]/95 shadow-2xl backdrop-blur-2xl lg:block"
+          >
+            <Container className="py-8">
+              <div className="grid grid-cols-12 gap-8">
+                <div className="col-span-4 flex flex-col justify-between rounded-2xl border border-white/10 bg-[#15151A] p-6">
+                  <div>
+                    <span className="inline-block rounded-full bg-[var(--color-accent)]/15 px-3 py-1 font-heading text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--color-accent-coral)]">
+                      Capabilities
+                    </span>
+                    <h3 className="mt-4 font-heading text-[21px] font-bold leading-[1.2] text-white">
+                      End-to-end engineering built around your product goals.
+                    </h3>
+                    <p className="mt-2.5 font-body text-[14px] leading-[1.55] text-[var(--color-muted-dark)]">
+                      From architecture and accessible interfaces to AI workflows
+                      and AWS cloud reliability.
+                    </p>
+                  </div>
+                  <Link
+                    href="/services"
+                    onClick={closeAllMenus}
+                    className="mt-6 inline-flex items-center gap-2 font-body text-[14px] font-semibold text-white hover:text-[var(--color-accent-coral)] transition-colors"
+                  >
+                    Explore all capabilities
+                    <ArrowRight className="h-4 w-4 text-[var(--color-accent)]" aria-hidden="true" />
+                  </Link>
+                </div>
+
+                <div className="col-span-8 grid grid-cols-2 gap-2.5">
+                  {services.map((service) => {
+                    const Icon = SERVICE_ICONS[service.slug] ?? Layers;
+                    return (
+                      <Link
+                        key={service.id}
+                        href={`/services/${service.slug}`}
+                        onClick={closeAllMenus}
+                        className="group flex items-start gap-3.5 rounded-2xl border border-transparent p-3.5 transition-all hover:border-white/12 hover:bg-white/[0.04]"
+                      >
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/12 bg-white/[0.03] text-[var(--color-muted-dark)] transition-colors group-hover:border-[var(--color-accent)]/40 group-hover:text-[var(--color-accent-coral)]">
+                          <Icon className="h-5 w-5" aria-hidden="true" />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-heading text-[14px] font-semibold text-white group-hover:text-[var(--color-accent-coral)] transition-colors">
+                              {service.title}
+                            </span>
+                            <ArrowRight
+                              className="h-3.5 w-3.5 shrink-0 -translate-x-1 text-[var(--color-accent)] opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100"
+                              aria-hidden="true"
+                            />
+                          </div>
+                          <p className="mt-0.5 font-body text-[12px] leading-[1.45] text-[var(--color-muted-dark)]">
+                            {service.shortDescription}
+                          </p>
+                        </div>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+            </Container>
+          </motion.div>
+        ) : null}
+
+        {activeMenu === "about" ? (
+          <motion.div
+            id="mega-menu-about"
+            role="region"
+            aria-label="About DVCT mega menu"
+            initial={reduced ? undefined : { opacity: 0, y: -10, scale: 0.99 }}
+            animate={reduced ? undefined : { opacity: 1, y: 0, scale: 1 }}
+            exit={reduced ? undefined : { opacity: 0, y: -10, scale: 0.99 }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            className="mx-auto mt-3 hidden max-w-[1120px] rounded-3xl border border-white/15 bg-[#0E0E12]/95 shadow-2xl backdrop-blur-2xl lg:block"
+          >
+            <Container className="py-8">
+              <div className="grid grid-cols-12 gap-6">
+                <div className="col-span-5 rounded-2xl border border-white/10 bg-[#15151A] p-6">
+                  <p className="font-heading text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--color-accent-coral)]">
+                    DV Communication &amp; Technology
+                  </p>
+                  <h3 className="mt-3 font-heading text-[21px] font-bold text-white">
+                    The technology division of Digital Vigyapan.
+                  </h3>
+                  <p className="mt-2 font-body text-[13px] leading-[1.6] text-[var(--color-muted-dark)]">
+                    Combining clear product thinking with practical software
+                    engineering to turn ideas into dependable digital systems.
+                  </p>
+                </div>
+                <div className="col-span-7 grid grid-cols-2 gap-4">
+                  <Link
+                    href="/about"
+                    onClick={closeAllMenus}
+                    className="group rounded-2xl border border-white/10 bg-white/[0.02] p-5 transition-all hover:border-[var(--color-accent)]/40 hover:bg-white/[0.05]"
+                  >
+                    <p className="font-heading text-[15px] font-semibold text-white group-hover:text-[var(--color-accent-coral)]">
+                      About DVCT
+                    </p>
+                    <p className="mt-1 font-body text-[13px] text-[var(--color-muted-dark)]">
+                      How we approach discovery, architecture and delivery.
+                    </p>
+                  </Link>
+                  <Link
+                    href="/technologies"
+                    onClick={closeAllMenus}
+                    className="group rounded-2xl border border-white/10 bg-white/[0.02] p-5 transition-all hover:border-[var(--color-accent)]/40 hover:bg-white/[0.05]"
+                  >
+                    <p className="font-heading text-[15px] font-semibold text-white group-hover:text-[var(--color-accent-coral)]">
+                      Technology ecosystem
+                    </p>
+                    <p className="mt-1 font-body text-[13px] text-[var(--color-muted-dark)]">
+                      Tools and platforms chosen for reliability and fit.
+                    </p>
+                  </Link>
+                </div>
+              </div>
+            </Container>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
+    </header>
+  );
+}

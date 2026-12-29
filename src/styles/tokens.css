@@ -1,0 +1,35 @@
+:root {
+  /* Brand & surface tokens — DVCT Obsidian, White & Vermilion Red */
+  --color-ink: #0A0A0C;
+  --color-navy: #08080A;         /* Primary deep obsidian background */
+  --color-charcoal: #141417;     /* Elevated dark card surface */
+  --color-charcoal-soft: #1C1C21;
+  --color-accent: #E03131;       /* Refined vermilion red accent */
+  --color-accent-hover: #C92A2A;
+  --color-accent-coral: #F04E4E; /* Lighter red highlight for dark surfaces */
+  --color-accent-soft: #FDECEC;
+  --color-teal: #E03131;
+  --color-on-dark: #FFFFFF;
+  --color-muted-dark: #A1A1AA;
+  --color-body: #52525B;
+  --color-paper: #FFFFFF;
+  --color-soft: #F5F5F7;
+  --color-line: #E4E4E7;
+  --color-line-dark: rgba(255, 255, 255, 0.12);
+  --color-success: #16A34A;
+  --color-danger: #DC2626;
+  --color-focus: #E03131;
+
+  /* Modern rounded geometry */
+  --container-max: 1360px;
+  --gutter-desktop: 28px;
+  --radius-editorial: 20px;
+  --radius-card-lg: 28px;
+  --radius-control: 9999px;
+  --radius-input: 14px;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-ui: 200ms;
+  --duration-reveal: 480ms;
+}
