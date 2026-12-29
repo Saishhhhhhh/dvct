@@ -6,22 +6,11 @@ import { usePathname } from "next/navigation";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import * as Dialog from "@radix-ui/react-dialog";
 import * as Accordion from "@radix-ui/react-accordion";
-import {
-  ChevronDown,
-  Menu,
-  X,
-  ArrowRight,
-  Globe,
-  Layers,
-  Cpu,
-  Cloud,
-  ShoppingBag,
-  Smartphone,
-  Compass,
-  Blocks,
-} from "lucide-react";
+import { ChevronDown, Menu, X, ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
+import { KineticGrid } from "@/components/ui/kinetic-grid";
+import { AnimatedServiceIcon } from "@/components/ui/AnimatedServiceIcon";
 import { cn } from "@/lib/utils";
 import type { ServiceItem } from "@/content/types";
 
@@ -29,22 +18,12 @@ interface HeaderProps {
   services: ServiceItem[];
 }
 
-const SERVICE_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
-  "web-engineering": Globe,
-  "saas-product-engineering": Layers,
-  "ai-automation": Cpu,
-  "cloud-devops": Cloud,
-  "ecommerce-dashboards": ShoppingBag,
-  "mobile-apps": Smartphone,
-  "product-design": Compass,
-  "custom-software": Blocks,
-};
-
 export function Header({ services }: HeaderProps) {
   const pathname = usePathname();
   const reduced = useReducedMotion();
   const [scrolled, setScrolled] = React.useState(false);
   const [activeMenu, setActiveMenu] = React.useState<"capabilities" | "about" | null>(null);
+  const [hoveredServiceId, setHoveredServiceId] = React.useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = React.useState(false);
 
   const headerRef = React.useRef<HTMLElement>(null);
@@ -102,7 +81,6 @@ export function Header({ services }: HeaderProps) {
         scrolled ? "px-3 pt-3 sm:px-6" : "px-[36px] pt-[36px]"
       )}
     >
-      {/* Floating outer container — transparent inside hero initially, glassy pill on scroll */}
       <div
         className={cn(
           "mx-auto flex items-center justify-between gap-4 transition-all duration-300 ease-[var(--ease-editorial)]",
@@ -237,10 +215,10 @@ export function Header({ services }: HeaderProps) {
           </Link>
         </div>
 
-        {/* Center: Sleek Frosted Glass Pill Navigation Bar */}
+        {/* Center: Sleek Frosted Pill Navigation Bar */}
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-1 rounded-full border border-white/35 bg-white/80 px-2 py-1.5 shadow-sm backdrop-blur-xl lg:flex"
+          className="hidden items-center gap-1 rounded-full border border-white/35 bg-white/85 px-2 py-1.5 shadow-sm backdrop-blur-xl lg:flex"
         >
           <button
             ref={capabilitiesTriggerRef}
@@ -321,7 +299,7 @@ export function Header({ services }: HeaderProps) {
           </button>
         </nav>
 
-        {/* Right: Framed Glassy Dark Pill CTA */}
+        {/* Right: Framed Dark Pill CTA */}
         <div className="rounded-full border border-white/25 bg-white/10 p-1 backdrop-blur-md">
           <Button
             href="/contact"
@@ -334,7 +312,7 @@ export function Header({ services }: HeaderProps) {
         </div>
       </div>
 
-      {/* Full-Width Rounded Mega Menu Panel */}
+      {/* Solid Crisp White Mega Menu + Obsidian Kinetic Grid Feature Card */}
       <AnimatePresence>
         {activeMenu === "capabilities" ? (
           <motion.div
@@ -345,57 +323,74 @@ export function Header({ services }: HeaderProps) {
             animate={reduced ? undefined : { opacity: 1, y: 0, scale: 1 }}
             exit={reduced ? undefined : { opacity: 0, y: -10, scale: 0.99 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="mx-auto mt-3 hidden max-w-[1320px] rounded-3xl border border-white/15 bg-[#0E0E12]/95 shadow-2xl backdrop-blur-2xl lg:block"
+            className="mx-auto mt-3 hidden max-w-[1320px] rounded-3xl border border-[#E4E4E7] bg-white text-[#0A0A0C] shadow-[0_24px_64px_rgba(0,0,0,0.28)] lg:block"
           >
-            <Container className="py-8">
-              <div className="grid grid-cols-12 gap-8">
-                <div className="col-span-4 flex flex-col justify-between rounded-2xl border border-white/10 bg-[#15151A] p-6">
-                  <div>
-                    <span className="inline-block rounded-full bg-[var(--color-accent)]/15 px-3 py-1 font-heading text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--color-accent-coral)]">
-                      Capabilities
-                    </span>
-                    <h3 className="mt-4 font-heading text-[21px] font-bold leading-[1.2] text-white">
-                      End-to-end engineering built around your product goals.
-                    </h3>
-                    <p className="mt-2.5 font-body text-[14px] leading-[1.55] text-[var(--color-muted-dark)]">
-                      From architecture and accessible interfaces to AI workflows
-                      and AWS cloud reliability.
-                    </p>
-                  </div>
-                  <Link
-                    href="/services"
-                    onClick={closeAllMenus}
-                    className="mt-6 inline-flex items-center gap-2 font-body text-[14px] font-semibold text-white hover:text-[var(--color-accent-coral)] transition-colors"
-                  >
-                    Explore all capabilities
-                    <ArrowRight className="h-4 w-4 text-[var(--color-accent)]" aria-hidden="true" />
-                  </Link>
+            <Container className="py-7">
+              <div className="grid grid-cols-12 gap-7">
+                {/* Left Obsidian Card with Interactive Kinetic Grid */}
+                <div className="col-span-4">
+                  <KineticGrid className="h-full min-h-[300px] border border-black/10 p-7 text-white">
+                    <div className="flex h-full flex-col justify-between">
+                      <div>
+                        <span className="inline-block rounded-full bg-[var(--color-accent)] px-3 py-1 font-heading text-[11px] font-bold uppercase tracking-[0.08em] text-white">
+                          Capabilities
+                        </span>
+                        <h3 className="mt-5 font-heading text-[23px] font-bold leading-[1.2] tracking-[-0.02em] text-white">
+                          End-to-end engineering built around your product goals.
+                        </h3>
+                        <p className="mt-3 font-body text-[14px] leading-[1.55] text-[#D4D4D8]">
+                          From architecture and accessible interfaces to AI
+                          workflows and AWS cloud reliability.
+                        </p>
+                      </div>
+
+                      <div className="mt-8 flex items-center justify-between border-t border-white/15 pt-4">
+                        <Link
+                          href="/services"
+                          onClick={closeAllMenus}
+                          className="inline-flex items-center gap-2 font-body text-[14px] font-semibold text-white transition-colors hover:text-[var(--color-accent-coral)]"
+                        >
+                          Explore all capabilities
+                          <ArrowRight
+                            className="h-4 w-4 text-[var(--color-accent)]"
+                            aria-hidden="true"
+                          />
+                        </Link>
+                      </div>
+                    </div>
+                  </KineticGrid>
                 </div>
 
-                <div className="col-span-8 grid grid-cols-2 gap-2.5">
+                {/* Right Crisp White 2-Column Service Grid with Animated Hover Icons */}
+                <div className="col-span-8 grid grid-cols-2 content-center gap-2.5">
                   {services.map((service) => {
-                    const Icon = SERVICE_ICONS[service.slug] ?? Layers;
+                    const isHovered = hoveredServiceId === service.id;
                     return (
                       <Link
                         key={service.id}
                         href={`/services/${service.slug}`}
                         onClick={closeAllMenus}
-                        className="group flex items-start gap-3.5 rounded-2xl border border-transparent p-3.5 transition-all hover:border-white/12 hover:bg-white/[0.04]"
+                        onMouseEnter={() => setHoveredServiceId(service.id)}
+                        onMouseLeave={() => setHoveredServiceId(null)}
+                        onFocus={() => setHoveredServiceId(service.id)}
+                        onBlur={() => setHoveredServiceId(null)}
+                        className="group flex items-start gap-3.5 rounded-2xl border border-transparent p-3.5 transition-all duration-200 hover:border-[#E4E4E7] hover:bg-[#FAFAFB]"
                       >
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/12 bg-white/[0.03] text-[var(--color-muted-dark)] transition-colors group-hover:border-[var(--color-accent)]/40 group-hover:text-[var(--color-accent-coral)]">
-                          <Icon className="h-5 w-5" aria-hidden="true" />
-                        </div>
+                        <AnimatedServiceIcon
+                          slug={service.slug}
+                          hovered={isHovered}
+                        />
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center justify-between gap-2">
-                            <span className="font-heading text-[14px] font-semibold text-white group-hover:text-[var(--color-accent-coral)] transition-colors">
+                            <span className="font-heading text-[15px] font-bold text-[#0A0A0C] transition-colors group-hover:text-[var(--color-accent)]">
                               {service.title}
                             </span>
                             <ArrowRight
-                              className="h-3.5 w-3.5 shrink-0 -translate-x-1 text-[var(--color-accent)] opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100"
+                              className="h-4 w-4 shrink-0 -translate-x-1 text-[var(--color-accent)] opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
                               aria-hidden="true"
                             />
                           </div>
-                          <p className="mt-0.5 font-body text-[12px] leading-[1.45] text-[var(--color-muted-dark)]">
+                          <p className="mt-1 font-body text-[13px] leading-[1.45] text-[#52525B]">
                             {service.shortDescription}
                           </p>
                         </div>
@@ -417,44 +412,52 @@ export function Header({ services }: HeaderProps) {
             animate={reduced ? undefined : { opacity: 1, y: 0, scale: 1 }}
             exit={reduced ? undefined : { opacity: 0, y: -10, scale: 0.99 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="mx-auto mt-3 hidden max-w-[1120px] rounded-3xl border border-white/15 bg-[#0E0E12]/95 shadow-2xl backdrop-blur-2xl lg:block"
+            className="mx-auto mt-3 hidden max-w-[1100px] rounded-3xl border border-[#E4E4E7] bg-white text-[#0A0A0C] shadow-[0_24px_64px_rgba(0,0,0,0.28)] lg:block"
           >
-            <Container className="py-8">
+            <Container className="py-7">
               <div className="grid grid-cols-12 gap-6">
-                <div className="col-span-5 rounded-2xl border border-white/10 bg-[#15151A] p-6">
-                  <p className="font-heading text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--color-accent-coral)]">
-                    DV Communication &amp; Technology
-                  </p>
-                  <h3 className="mt-3 font-heading text-[21px] font-bold text-white">
-                    The technology division of Digital Vigyapan.
-                  </h3>
-                  <p className="mt-2 font-body text-[13px] leading-[1.6] text-[var(--color-muted-dark)]">
-                    Combining clear product thinking with practical software
-                    engineering to turn ideas into dependable digital systems.
-                  </p>
+                <div className="col-span-5">
+                  <KineticGrid className="h-full min-h-[200px] p-6 text-white">
+                    <div className="flex h-full flex-col justify-between">
+                      <div>
+                        <span className="inline-block rounded-full bg-[var(--color-accent)] px-3 py-1 font-heading text-[11px] font-bold uppercase tracking-[0.08em] text-white">
+                          DVCT
+                        </span>
+                        <h3 className="mt-4 font-heading text-[21px] font-bold text-white">
+                          The technology division of Digital Vigyapan.
+                        </h3>
+                        <p className="mt-2 font-body text-[13px] leading-[1.55] text-[#D4D4D8]">
+                          Combining clear product thinking with practical
+                          software engineering to build dependable digital
+                          systems.
+                        </p>
+                      </div>
+                    </div>
+                  </KineticGrid>
                 </div>
-                <div className="col-span-7 grid grid-cols-2 gap-4">
+
+                <div className="col-span-7 grid grid-cols-2 content-center gap-4">
                   <Link
                     href="/about"
                     onClick={closeAllMenus}
-                    className="group rounded-2xl border border-white/10 bg-white/[0.02] p-5 transition-all hover:border-[var(--color-accent)]/40 hover:bg-white/[0.05]"
+                    className="group rounded-2xl border border-[#E4E4E7] bg-[#FAFAFB] p-6 transition-all hover:border-[var(--color-accent)]/50 hover:bg-white"
                   >
-                    <p className="font-heading text-[15px] font-semibold text-white group-hover:text-[var(--color-accent-coral)]">
+                    <p className="font-heading text-[16px] font-bold text-[#0A0A0C] group-hover:text-[var(--color-accent)]">
                       About DVCT
                     </p>
-                    <p className="mt-1 font-body text-[13px] text-[var(--color-muted-dark)]">
+                    <p className="mt-1.5 font-body text-[13px] leading-[1.5] text-[#52525B]">
                       How we approach discovery, architecture and delivery.
                     </p>
                   </Link>
                   <Link
                     href="/technologies"
                     onClick={closeAllMenus}
-                    className="group rounded-2xl border border-white/10 bg-white/[0.02] p-5 transition-all hover:border-[var(--color-accent)]/40 hover:bg-white/[0.05]"
+                    className="group rounded-2xl border border-[#E4E4E7] bg-[#FAFAFB] p-6 transition-all hover:border-[var(--color-accent)]/50 hover:bg-white"
                   >
-                    <p className="font-heading text-[15px] font-semibold text-white group-hover:text-[var(--color-accent-coral)]">
+                    <p className="font-heading text-[16px] font-bold text-[#0A0A0C] group-hover:text-[var(--color-accent)]">
                       Technology ecosystem
                     </p>
-                    <p className="mt-1 font-body text-[13px] text-[var(--color-muted-dark)]">
+                    <p className="mt-1.5 font-body text-[13px] leading-[1.5] text-[#52525B]">
                       Tools and platforms chosen for reliability and fit.
                     </p>
                   </Link>
