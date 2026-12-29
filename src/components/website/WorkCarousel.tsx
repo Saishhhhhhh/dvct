@@ -80,8 +80,9 @@ export function WorkCarousel({ projects }: WorkCarouselProps) {
                   translateY: "-50%",
                   pointerEvents: isVisible ? "auto" : "none",
                 }}
-                className={`w-[92%] max-w-[1140px] lg:w-[76%] ${!isActive ? "cursor-pointer" : ""
-                  }`}
+                className={`w-[92%] max-w-[1140px] lg:w-[76%] ${
+                  !isActive ? "cursor-pointer" : ""
+                }`}
               >
                 {/* Complete dark card with 3D MacBook & iPhone breaking out */}
                 <div className="relative rounded-[28px] bg-[#0B0B0F] shadow-[0_28px_80px_rgba(0,0,0,0.22)]">
@@ -247,10 +248,11 @@ export function WorkCarousel({ projects }: WorkCarouselProps) {
               aria-label={`Show ${project.title}`}
               aria-current={idx === index ? "true" : undefined}
               onClick={() => setIndex(idx)}
-              className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${idx === index
+              className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                idx === index
                   ? "w-8 bg-[var(--color-accent)]"
                   : "w-2 bg-[var(--color-line)] hover:bg-[var(--color-body)]"
-                }`}
+              }`}
             />
           ))}
         </div>
