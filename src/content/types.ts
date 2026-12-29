@@ -15,6 +15,7 @@ export interface ServiceItem {
 
 export interface ProjectMedia {
   src?: string;
+  mobileSrc?: string;
   alt: string;
   caption: string;
   publicApproved: boolean;

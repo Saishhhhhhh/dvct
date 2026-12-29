@@ -11,6 +11,7 @@ import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { KineticGrid } from "@/components/ui/kinetic-grid";
 import { AnimatedServiceIcon } from "@/components/ui/AnimatedServiceIcon";
+import { TechCircuitVisual } from "@/components/ui/TechCircuitVisual";
 import { cn } from "@/lib/utils";
 import type { ServiceItem } from "@/content/types";
 
@@ -85,7 +86,7 @@ export function Header({ services }: HeaderProps) {
         className={cn(
           "mx-auto flex items-center justify-between gap-4 transition-all duration-300 ease-[var(--ease-editorial)]",
           scrolled
-            ? "h-[64px] max-w-[1360px] rounded-full border border-white/15 bg-[#101014]/75 px-3 shadow-[0_12px_40px_rgba(0,0,0,0.45)] backdrop-blur-2xl sm:px-4"
+            ? "h-[64px] max-w-[1360px] rounded-full border border-white/15 bg-[#0B0B0F]/90 px-3 shadow-[0_12px_40px_rgba(0,0,0,0.45)] backdrop-blur-2xl sm:px-4"
             : "h-[68px] max-w-[1400px] rounded-full border border-transparent bg-transparent px-1 sm:px-2"
         )}
       >
@@ -300,11 +301,11 @@ export function Header({ services }: HeaderProps) {
         </nav>
 
         {/* Right: Framed Dark Pill CTA */}
-        <div className="rounded-full border border-white/25 bg-white/10 p-1 backdrop-blur-md">
+        <div className="shrink-0 rounded-full border border-white/25 bg-white/10 p-1 backdrop-blur-md">
           <Button
             href="/contact"
             size="sm"
-            className="h-9 bg-[#0A0A0C] px-5 text-[13px] text-white hover:bg-[var(--color-accent)]"
+            className="h-9 bg-[#0A0A0C] px-4 text-[13px] text-white hover:bg-[var(--color-accent)] sm:px-5"
           >
             <span>Discuss a project</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -330,7 +331,7 @@ export function Header({ services }: HeaderProps) {
                 {/* Left Obsidian Card with Interactive Kinetic Grid */}
                 <div className="col-span-4">
                   <KineticGrid className="h-full min-h-[300px] border border-black/10 p-7 text-white">
-                    <div className="flex h-full flex-col justify-between">
+                    <div className="relative z-10 flex h-full flex-col justify-between">
                       <div>
                         <span className="inline-block rounded-full bg-[var(--color-accent)] px-3 py-1 font-heading text-[11px] font-bold uppercase tracking-[0.08em] text-white">
                           Capabilities
@@ -344,7 +345,9 @@ export function Header({ services }: HeaderProps) {
                         </p>
                       </div>
 
-                      <div className="mt-8 flex items-center justify-between border-t border-white/15 pt-4">
+                      <TechCircuitVisual />
+
+                      <div className="flex items-center justify-between border-t border-white/15 pt-4">
                         <Link
                           href="/services"
                           onClick={closeAllMenus}

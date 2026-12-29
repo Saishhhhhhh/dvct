@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { TubesBackground } from "@/components/ui/neon-flow";
@@ -12,10 +13,30 @@ interface HeroProps {
 }
 
 const PILLARS = [
-  { label: "01", title: "Web & SaaS", desc: "Full-stack platforms" },
-  { label: "02", title: "AI & Automation", desc: "Workflow intelligence" },
-  { label: "03", title: "Cloud & DevOps", desc: "AWS delivery & scale" },
-  { label: "04", title: "Custom Systems", desc: "Commerce & dashboards" },
+  {
+    label: "01",
+    title: "Web & SaaS",
+    desc: "Full-stack platforms",
+    href: "/services/saas-product-engineering",
+  },
+  {
+    label: "02",
+    title: "AI & Automation",
+    desc: "Workflow intelligence",
+    href: "/services/ai-automation",
+  },
+  {
+    label: "03",
+    title: "Cloud & DevOps",
+    desc: "AWS delivery & scale",
+    href: "/services/cloud-devops",
+  },
+  {
+    label: "04",
+    title: "Custom Systems",
+    desc: "Commerce & dashboards",
+    href: "/services/ecommerce-dashboards",
+  },
 ];
 
 export function Hero({ company }: HeroProps) {
@@ -98,42 +119,63 @@ export function Hero({ company }: HeroProps) {
               </motion.div>
             </div>
 
-            {/* Bottom minimal capability rail + vertical scroll cue */}
+            {/* Architectural editorial bottom rail — hairline dividers, animated red top rule on hover */}
             <motion.div
               initial={reduced ? undefined : { opacity: 0 }}
               animate={reduced ? undefined : { opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.32 }}
-              className="mt-12 flex items-end justify-between gap-6 border-t border-white/15 pt-5"
+              className="pointer-events-auto mt-12 border-t border-white/15"
             >
-              <div className="grid flex-1 grid-cols-2 gap-4 lg:grid-cols-4">
-                {PILLARS.map((pillar) => (
-                  <div key={pillar.label}>
-                    <div className="flex items-center gap-2">
-                      <span className="font-heading text-[12px] font-bold text-[var(--color-accent-coral)]">
-                        {pillar.label}
-                      </span>
-                      <span className="font-heading text-[14px] font-semibold text-white">
-                        {pillar.title}
-                      </span>
-                    </div>
-                    <p className="mt-0.5 font-body text-[12px] text-white/65">
-                      {pillar.desc}
-                    </p>
-                  </div>
-                ))}
-              </div>
+              <div className="flex flex-col lg:flex-row lg:items-stretch">
+                <div className="grid flex-1 grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-white/10">
+                  {PILLARS.map((pillar) => (
+                    <Link
+                      key={pillar.label}
+                      href={pillar.href}
+                      className="group relative flex flex-col justify-between py-5 pr-5 lg:px-6 lg:first:pl-0 transition-colors"
+                    >
+                      {/* Crisp sweeping vermilion rule along the top border on hover */}
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-x-0 -top-[1px] h-[2px] origin-left scale-x-0 bg-[var(--color-accent)] transition-transform duration-300 ease-[var(--ease-editorial)] group-hover:scale-x-100"
+                      />
 
-              <a
-                href="#capabilities-bento"
-                aria-label="Scroll to capabilities"
-                className="pointer-events-auto hidden shrink-0 flex-col items-center gap-2 font-body text-[11px] uppercase tracking-[0.14em] text-white/65 transition-colors hover:text-white sm:flex"
-              >
-                <span className="[writing-mode:vertical-rl]">Scroll down</span>
-                <ArrowDown
-                  className="h-3.5 w-3.5 text-[var(--color-accent-coral)]"
-                  aria-hidden="true"
-                />
-              </a>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-heading text-[11px] font-bold tracking-[0.1em] text-[var(--color-accent-coral)] tabular-nums">
+                          {pillar.label}
+                        </span>
+                        <ArrowUpRight
+                          className="h-3.5 w-3.5 text-white/30 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--color-accent-coral)]"
+                          aria-hidden="true"
+                        />
+                      </div>
+
+                      <div className="mt-3">
+                        <p className="font-heading text-[15px] font-semibold tracking-[-0.01em] text-white/90 transition-colors group-hover:text-white">
+                          {pillar.title}
+                        </p>
+                        <p className="mt-0.5 font-body text-[12px] text-white/55 transition-colors group-hover:text-white/75">
+                          {pillar.desc}
+                        </p>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+
+                {/* Minimal circular scroll anchor */}
+                <div className="hidden items-center border-l border-white/10 pl-6 lg:flex">
+                  <a
+                    href="#capabilities-bento"
+                    aria-label="Scroll to capabilities"
+                    className="group flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white/75 transition-all duration-200 hover:border-[var(--color-accent)] hover:bg-[var(--color-accent)] hover:text-white"
+                  >
+                    <ArrowDown
+                      className="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5"
+                      aria-hidden="true"
+                    />
+                  </a>
+                </div>
+              </div>
             </motion.div>
           </Container>
         </TubesBackground>
