@@ -1,70 +1,49 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
-import { useReducedMotion } from "motion/react";
-import type { IconHandle } from "@animateicons/react";
-import {
-  GlobeIcon,
-  LayersIcon,
-  CpuIcon,
-  CloudUploadIcon,
-  LayoutDashboardIcon,
-  SmartphoneIcon,
-  CompassIcon,
-  BlocksIcon,
-} from "@animateicons/react/lucide";
+import React from "react";
 
 interface AnimatedServiceIconProps {
   slug: string;
   hovered: boolean;
 }
 
-const ICON_MAP: Record<
-  string,
-  React.ForwardRefExoticComponent<
-    { size?: number; className?: string } & React.RefAttributes<IconHandle>
-  >
-> = {
-  "web-engineering": GlobeIcon,
-  "saas-product-engineering": LayersIcon,
-  "ai-automation": CpuIcon,
-  "cloud-devops": CloudUploadIcon,
-  "ecommerce-dashboards": LayoutDashboardIcon,
-  "mobile-apps": SmartphoneIcon,
-  "product-design": CompassIcon,
-  "custom-software": BlocksIcon,
-};
+const VALID_ICONS = new Set([
+  "web-engineering",
+  "saas-product-engineering",
+  "ai-automation",
+  "cloud-devops",
+  "ecommerce-dashboards",
+  "mobile-apps",
+  "product-design",
+  "custom-software",
+]);
 
 /**
- * Animated capability icons powered by @animateicons/react.
- * Plays smoothly when the parent mega-menu row is hovered or focused.
+ * Official Lordicon Lottie animated icon loaded locally from /public/icons/.
+ * Animates automatically when hovering anywhere on the parent link (`target="a"`).
  */
 export function AnimatedServiceIcon({
   slug,
   hovered,
 }: AnimatedServiceIconProps) {
-  const reduced = useReducedMotion();
-  const iconRef = useRef<IconHandle | null>(null);
-  const Icon = ICON_MAP[slug] ?? LayersIcon;
-
-  useEffect(() => {
-    if (reduced) return;
-    if (hovered) {
-      iconRef.current?.startAnimation();
-    } else {
-      iconRef.current?.stopAnimation();
-    }
-  }, [hovered, reduced]);
+  const iconFile = VALID_ICONS.has(slug) ? slug : "web-engineering";
 
   return (
     <div
-      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition-colors duration-200 ${
+      className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border transition-colors duration-200 ${
         hovered
-          ? "border-[var(--color-accent)] bg-[var(--color-accent)] text-white"
-          : "border-[#E4E4E7] bg-[#F5F5F7] text-[#0A0A0C]"
+          ? "border-[var(--color-accent)]/40 bg-[#FFF5F5]"
+          : "border-[#E4E4E7] bg-[#F5F5F7]"
       }`}
     >
-      <Icon ref={iconRef} size={20} className="pointer-events-none" />
+      <lord-icon
+        src={`/icons/${iconFile}.json`}
+        trigger="hover"
+        target="a"
+        stroke="bold"
+        colors="primary:#0a0a0c,secondary:#e03131"
+        style={{ width: "28px", height: "28px" }}
+      />
     </div>
   );
 }
