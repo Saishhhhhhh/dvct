@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { FooterGradientWave } from "@/components/ui/FooterGradientWave";
 import type { CompanyProfile, ProjectItem, ServiceItem } from "@/content/types";
 
 interface FooterProps {
@@ -13,9 +14,11 @@ export function Footer({ company, services, projects }: FooterProps) {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#08080A] px-3 pt-4 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-[1440px] rounded-t-[32px] bg-white text-[var(--color-ink)]">
-        <Container className="py-16 lg:py-20">
+    <footer className="bg-[#08080A] px-3 pb-5 pt-4 sm:px-6 sm:pb-7 lg:px-8 lg:pb-8">
+      <div className="relative mx-auto max-w-[1440px] overflow-hidden rounded-[32px] bg-white text-[var(--color-ink)] shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+        <FooterGradientWave />
+
+        <Container className="relative z-10 py-16 lg:py-20">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-5">
               <h2 className="font-heading text-[clamp(2rem,1.4rem+1.8vw,3.1rem)] font-bold leading-[1.06] tracking-[-0.035em] text-[var(--color-ink)]">

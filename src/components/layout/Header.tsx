@@ -376,8 +376,8 @@ export function Header({ services }: HeaderProps) {
                   </KineticGrid>
                 </div>
 
-                {/* Right Crisp White 2-Column Service Grid with Animated Hover Icons */}
-                <div className="col-span-8 grid grid-cols-2 content-center gap-2.5">
+                {/* Right Crisp Editorial 2-Column Service Grid (hairline rows, zero generic rounded boxes) */}
+                <div className="col-span-8 grid grid-cols-2 content-center gap-x-8 gap-y-1">
                   {services.map((service) => {
                     const isHovered = hoveredServiceId === service.id;
                     return (
@@ -389,19 +389,23 @@ export function Header({ services }: HeaderProps) {
                         onMouseLeave={() => setHoveredServiceId(null)}
                         onFocus={() => setHoveredServiceId(service.id)}
                         onBlur={() => setHoveredServiceId(null)}
-                        className="group flex items-start gap-3.5 rounded-2xl border border-transparent p-3.5 transition-all duration-200 hover:border-[#E4E4E7] hover:bg-[#FAFAFB]"
+                        className="group relative flex items-start gap-4 border-b border-[#ECECEF] py-4 pr-2 transition-colors duration-200"
                       >
+                        <span
+                          aria-hidden="true"
+                          className="absolute bottom-0 left-0 h-[2px] w-0 bg-[var(--color-accent)] transition-all duration-300 ease-out group-hover:w-full"
+                        />
                         <AnimatedServiceIcon
                           slug={service.slug}
                           hovered={isHovered}
                         />
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center justify-between gap-2">
-                            <span className="font-heading text-[15px] font-bold text-[#0A0A0C] transition-colors group-hover:text-[var(--color-accent)]">
+                            <span className="font-heading text-[15.5px] font-bold tracking-[-0.01em] text-[#0A0A0C] transition-colors group-hover:text-[var(--color-accent)]">
                               {service.title}
                             </span>
                             <ArrowRight
-                              className="h-4 w-4 shrink-0 -translate-x-1 text-[var(--color-accent)] opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
+                              className="h-4 w-4 shrink-0 -translate-x-1.5 text-[var(--color-accent)] opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
                               aria-hidden="true"
                             />
                           </div>
