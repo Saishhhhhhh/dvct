@@ -86,7 +86,7 @@ export function Header({ services }: HeaderProps) {
         className={cn(
           "mx-auto flex items-center justify-between gap-4 transition-all duration-300 ease-[var(--ease-editorial)]",
           scrolled
-            ? "h-[64px] max-w-[1360px] rounded-full border border-white/15 bg-[#0B0B0F]/90 px-3 shadow-[0_12px_40px_rgba(0,0,0,0.45)] backdrop-blur-2xl sm:px-4"
+            ? "h-[64px] max-w-[1360px] rounded-full border border-white/15 bg-[#0B0B0F]/95 px-3 shadow-[0_12px_40px_rgba(0,0,0,0.45)] backdrop-blur-md sm:px-4"
             : "h-[68px] max-w-[1400px] rounded-full border border-transparent bg-transparent px-1 sm:px-2"
         )}
       >
@@ -97,7 +97,7 @@ export function Header({ services }: HeaderProps) {
               <button
                 type="button"
                 aria-label="Open menu drawer"
-                className="group relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full bg-black/55 p-[3px] ring-1 ring-white/15 backdrop-blur-md shadow-[0_6px_22px_rgba(0,0,0,0.3)] transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
+                className="group relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full bg-black/55 p-[3px] ring-1 ring-white/15 shadow-[0_6px_22px_rgba(0,0,0,0.3)] transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
               >
                 <span
                   aria-hidden="true"

@@ -9,50 +9,55 @@ interface WaveLayer {
   phase: number;
   yRatio: number;
   colorStart: string;
+  colorMid: string;
   colorEnd: string;
 }
 
 const WAVE_LAYERS: WaveLayer[] = [
   {
-    amplitude: 48,
-    wavelength: 0.0022,
-    speed: 0.42,
+    amplitude: 38,
+    wavelength: 0.0026,
+    speed: 1.35,
     phase: 0,
-    yRatio: 0.34,
-    colorStart: "rgba(224, 49, 49, 0.075)",
+    yRatio: 0.28,
+    colorStart: "rgba(224, 49, 49, 0.13)",
+    colorMid: "rgba(244, 63, 94, 0.05)",
     colorEnd: "rgba(255, 255, 255, 0)",
   },
   {
-    amplitude: 62,
-    wavelength: 0.0017,
-    speed: -0.32,
-    phase: 1.8,
-    yRatio: 0.5,
-    colorStart: "rgba(244, 63, 94, 0.055)",
+    amplitude: 46,
+    wavelength: 0.0021,
+    speed: -1.05,
+    phase: 1.9,
+    yRatio: 0.45,
+    colorStart: "rgba(251, 113, 133, 0.11)",
+    colorMid: "rgba(224, 49, 49, 0.04)",
+    colorEnd: "rgba(255, 255, 255, 0)",
+  },
+  {
+    amplitude: 34,
+    wavelength: 0.0031,
+    speed: 0.9,
+    phase: 3.6,
+    yRatio: 0.62,
+    colorStart: "rgba(24, 24, 27, 0.055)",
+    colorMid: "rgba(24, 24, 27, 0.02)",
     colorEnd: "rgba(255, 255, 255, 0)",
   },
   {
     amplitude: 42,
-    wavelength: 0.0027,
-    speed: 0.28,
-    phase: 3.4,
-    yRatio: 0.64,
-    colorStart: "rgba(24, 24, 27, 0.038)",
-    colorEnd: "rgba(255, 255, 255, 0)",
-  },
-  {
-    amplitude: 54,
-    wavelength: 0.0019,
-    speed: -0.22,
-    phase: 5.1,
+    wavelength: 0.0023,
+    speed: -0.85,
+    phase: 5.0,
     yRatio: 0.76,
-    colorStart: "rgba(224, 49, 49, 0.05)",
+    colorStart: "rgba(224, 49, 49, 0.1)",
+    colorMid: "rgba(255, 255, 255, 0.02)",
     colorEnd: "rgba(255, 255, 255, 0)",
   },
 ];
 
 /**
- * Silky, very faint DVCT-themed gradient wave backdrop for the white footer card.
+ * Silky, faint DVCT-themed animated gradient wave backdrop for the white footer card.
  */
 export function FooterGradientWave() {
   const canvasRef = React.useRef<HTMLCanvasElement>(null);
@@ -65,10 +70,6 @@ export function FooterGradientWave() {
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
-
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
 
     let width = 0;
     let height = 0;
@@ -90,25 +91,26 @@ export function FooterGradientWave() {
       ctx.clearRect(0, 0, width, height);
 
       for (const layer of WAVE_LAYERS) {
-        const baseY = height * layer.yRatio;
+        const baseY =
+          height * layer.yRatio + Math.sin(t * 0.65 + layer.phase) * 10;
         const grad = ctx.createLinearGradient(0, baseY - layer.amplitude, 0, height);
         grad.addColorStop(0, layer.colorStart);
-        grad.addColorStop(0.65, layer.colorEnd);
-        grad.addColorStop(1, "rgba(255, 255, 255, 0)");
+        grad.addColorStop(0.5, layer.colorMid);
+        grad.addColorStop(1, layer.colorEnd);
 
         ctx.beginPath();
         ctx.moveTo(0, height);
 
-        const step = 12;
+        const step = 10;
         for (let x = 0; x <= width + step; x += step) {
           const y =
             baseY +
             Math.sin(x * layer.wavelength + t * layer.speed + layer.phase) *
               layer.amplitude +
             Math.cos(
-              x * layer.wavelength * 0.55 - t * layer.speed * 0.7 + layer.phase
+              x * layer.wavelength * 0.6 - t * layer.speed * 0.75 + layer.phase
             ) *
-              (layer.amplitude * 0.42);
+              (layer.amplitude * 0.45);
           ctx.lineTo(x, y);
         }
 
@@ -120,16 +122,8 @@ export function FooterGradientWave() {
     };
 
     resize();
-    const ro = new ResizeObserver(() => {
-      resize();
-      if (reducedMotion) drawFrame(0);
-    });
+    const ro = new ResizeObserver(resize);
     ro.observe(container);
-
-    if (reducedMotion) {
-      drawFrame(0);
-      return () => ro.disconnect();
-    }
 
     const animate = (now: number) => {
       const elapsed = (now - startTime) / 1000;

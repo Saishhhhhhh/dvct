@@ -212,7 +212,8 @@ export default function AnimatedGradient({
     const gl = canvas.getContext("webgl2", {
       premultipliedAlpha: true,
       alpha: true,
-      antialias: true,
+      antialias: false,
+      powerPreference: "low-power",
     });
     if (!gl) return;
 
@@ -268,10 +269,14 @@ export default function AnimatedGradient({
       u_swirlIterations: gl.getUniformLocation(program, "u_swirlIterations"),
     };
 
+    const c1 = hexToRgba(params.color1);
+    const c2 = hexToRgba(params.color2);
+    const c3 = hexToRgba(params.color3);
+
     const resize = () => {
       const width = container.clientWidth;
       const height = container.clientHeight;
-      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.25);
       canvas.width = width * pixelRatio;
       canvas.height = height * pixelRatio;
       canvas.style.width = `${width}px`;
@@ -284,8 +289,9 @@ export default function AnimatedGradient({
     resizeObserver.observe(container);
 
     startTimeRef.current = performance.now();
+    let isVisible = false;
 
-    const animate = (time: number) => {
+    const renderFrame = (time: number) => {
       const elapsed = (time - startTimeRef.current) / 1000;
       const speed = (params.speed / 100) * 5;
 
@@ -293,14 +299,11 @@ export default function AnimatedGradient({
       gl.uniform2f(uniforms.u_resolution, canvas.width, canvas.height);
       gl.uniform1f(
         uniforms.u_pixelRatio,
-        Math.min(window.devicePixelRatio || 1, 2)
+        Math.min(window.devicePixelRatio || 1, 1.25)
       );
       gl.uniform1f(uniforms.u_scale, params.scale);
       gl.uniform1f(uniforms.u_rotation, (params.rotation * Math.PI) / 180);
 
-      const c1 = hexToRgba(params.color1);
-      const c2 = hexToRgba(params.color2);
-      const c3 = hexToRgba(params.color3);
       gl.uniform4f(uniforms.u_color1, c1[0], c1[1], c1[2], c1[3]);
       gl.uniform4f(uniforms.u_color2, c2[0], c2[1], c2[2], c2[3]);
       gl.uniform4f(uniforms.u_color3, c3[0], c3[1], c3[2], c3[3]);
@@ -317,15 +320,52 @@ export default function AnimatedGradient({
       );
 
       gl.drawArrays(gl.TRIANGLES, 0, 6);
+    };
+
+    const animate = (time: number) => {
+      if (!isVisible || document.hidden) {
+        frameIdRef.current = undefined;
+        return;
+      }
+      renderFrame(time);
       frameIdRef.current = requestAnimationFrame(animate);
     };
 
-    frameIdRef.current = requestAnimationFrame(animate);
+    const start = () => {
+      if (isVisible && !document.hidden && frameIdRef.current === undefined) {
+        frameIdRef.current = requestAnimationFrame(animate);
+      }
+    };
 
-    return () => {
+    const stop = () => {
       if (frameIdRef.current !== undefined) {
         cancelAnimationFrame(frameIdRef.current);
+        frameIdRef.current = undefined;
       }
+    };
+
+    renderFrame(performance.now());
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = Boolean(entry?.isIntersecting);
+        if (isVisible) start();
+        else stop();
+      },
+      { rootMargin: "150px" }
+    );
+    io.observe(container);
+
+    const onVis = () => {
+      if (document.hidden) stop();
+      else start();
+    };
+    document.addEventListener("visibilitychange", onVis);
+
+    return () => {
+      stop();
+      io.disconnect();
+      document.removeEventListener("visibilitychange", onVis);
       resizeObserver.disconnect();
       gl.deleteProgram(program);
       gl.deleteShader(vertexShader);

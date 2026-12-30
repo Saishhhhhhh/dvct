@@ -30,11 +30,12 @@ export function AntigravityDots() {
     let width = 0;
     let height = 0;
     let rafId = 0;
+    let isVisible = false;
     const pointer = { x: -1000, y: -1000, active: false };
     let particles: Particle[] = [];
 
     const seed = () => {
-      const count = Math.min(72, Math.max(32, Math.floor((width * height) / 14000)));
+      const count = Math.min(52, Math.max(24, Math.floor((width * height) / 18000)));
       particles = Array.from({ length: count }, (_, idx) => ({
         x: Math.random() * width,
         y: Math.random() * height,
@@ -50,7 +51,7 @@ export function AntigravityDots() {
       const rect = container.getBoundingClientRect();
       width = Math.max(1, rect.width);
       height = Math.max(1, rect.height);
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -58,6 +59,10 @@ export function AntigravityDots() {
     };
 
     const draw = () => {
+      if (!isVisible || document.hidden) {
+        rafId = 0;
+        return;
+      }
       ctx.clearRect(0, 0, width, height);
 
       for (const p of particles) {
@@ -94,6 +99,19 @@ export function AntigravityDots() {
       rafId = window.requestAnimationFrame(draw);
     };
 
+    const start = () => {
+      if (isVisible && !document.hidden && !rafId) {
+        rafId = window.requestAnimationFrame(draw);
+      }
+    };
+
+    const stop = () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
     const handleMove = (e: PointerEvent) => {
       const rect = container.getBoundingClientRect();
       pointer.x = e.clientX - rect.left;
@@ -106,18 +124,35 @@ export function AntigravityDots() {
     };
 
     resize();
-    draw();
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = Boolean(entry?.isIntersecting);
+        if (isVisible) start();
+        else stop();
+      },
+      { rootMargin: "150px" }
+    );
+    io.observe(container);
+
+    const onVis = () => {
+      if (document.hidden) stop();
+      else start();
+    };
 
     const ro = new ResizeObserver(resize);
     ro.observe(container);
     container.addEventListener("pointermove", handleMove);
     container.addEventListener("pointerleave", handleLeave);
+    document.addEventListener("visibilitychange", onVis);
 
     return () => {
+      io.disconnect();
       ro.disconnect();
       container.removeEventListener("pointermove", handleMove);
       container.removeEventListener("pointerleave", handleLeave);
-      window.cancelAnimationFrame(rafId);
+      document.removeEventListener("visibilitychange", onVis);
+      stop();
     };
   }, []);
 

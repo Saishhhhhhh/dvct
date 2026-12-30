@@ -92,8 +92,21 @@ export function TubesBackground({
 
     initTubes();
 
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (canvasRef.current) {
+          canvasRef.current.style.visibility = entry?.isIntersecting
+            ? "visible"
+            : "hidden";
+        }
+      },
+      { rootMargin: "200px" }
+    );
+    if (canvasRef.current) io.observe(canvasRef.current);
+
     return () => {
       mounted = false;
+      io.disconnect();
       tubesRef.current = null;
     };
   }, []);

@@ -165,16 +165,6 @@ export function EcosystemLight() {
             className="flex flex-col justify-between bg-[#0A0A0C] text-white lg:col-span-4"
           >
             <div className="flex flex-1 flex-col">
-              {/* Sidebar Header */}
-              <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
-                <span className="font-heading text-[11px] font-bold uppercase tracking-[0.14em] text-white/55">
-                  Stack Layers
-                </span>
-                <span className="font-mono text-[11px] text-white/40">
-                  0{technologyGroups.findIndex((g) => g.id === activeGroup.id) + 1} / 0{technologyGroups.length}
-                </span>
-              </div>
-
               {/* Clean Enterprise Discipline Rows */}
               <ul className="flex flex-1 flex-col divide-y divide-white/10">
                 {technologyGroups.map((group) => {
@@ -246,16 +236,6 @@ export function EcosystemLight() {
                   );
                 })}
               </ul>
-            </div>
-
-            {/* Sidebar Bottom Summary */}
-            <div className="flex items-center justify-between border-t border-white/10 px-6 py-3.5">
-              <span className="font-body text-[12px] text-white/45">
-                Architecture-first stack
-              </span>
-              <span className="font-mono text-[11px] text-white/50">
-                {technologyGroups.reduce((acc, g) => acc + g.items.length, 0)} technologies
-              </span>
             </div>
           </div>
 
@@ -392,10 +372,6 @@ export function EcosystemLight() {
                 </div>
               </motion.div>
             </AnimatePresence>
-
-            <p className="relative z-10 mt-10 text-center font-body text-[12px] text-[var(--color-body)]/70">
-              Hover any technology to see its engineering role
-            </p>
           </div>
         </div>
       </Container>

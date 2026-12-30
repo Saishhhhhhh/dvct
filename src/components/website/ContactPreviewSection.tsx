@@ -57,7 +57,7 @@ export function ContactPreviewSection() {
           speed: 22,
           distortion: 8,
           swirl: 48,
-          swirlIterations: 10,
+          swirlIterations: 6,
           softness: 100,
           offset: 320,
           shape: "Edge",

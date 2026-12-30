@@ -216,7 +216,7 @@ export function WorkCarousel({ projects }: WorkCarouselProps) {
                         </Button>
 
                         {project.websiteUrl ? (
-                          <div className="group relative inline-flex shrink-0 rounded-full bg-black/55 p-[3.5px] ring-1 ring-white/15 backdrop-blur-md shadow-[0_6px_22px_rgba(0,0,0,0.28)] transition-transform duration-200 hover:-translate-y-0.5">
+                          <div className="group relative inline-flex shrink-0 rounded-full bg-black/55 p-[3.5px] ring-1 ring-white/15 shadow-[0_6px_22px_rgba(0,0,0,0.28)] transition-transform duration-200 hover:-translate-y-0.5">
                             <span
                               aria-hidden="true"
                               className="pointer-events-none absolute inset-x-5 -top-[1px] h-[1.5px] bg-gradient-to-r from-transparent via-cyan-300/85 to-transparent transition-opacity duration-200 group-hover:opacity-0"

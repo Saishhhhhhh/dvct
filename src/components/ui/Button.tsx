@@ -72,7 +72,7 @@ export function Button({
   return (
     <div
       className={cn(
-        "group relative inline-flex shrink-0 rounded-full bg-black/55 p-[3.5px] ring-1 ring-white/15 backdrop-blur-md shadow-[0_6px_22px_rgba(0,0,0,0.28)] transition-transform duration-200 hover:-translate-y-0.5",
+        "group relative inline-flex shrink-0 rounded-full bg-black/55 p-[3.5px] ring-1 ring-white/15 shadow-[0_6px_22px_rgba(0,0,0,0.28)] transition-transform duration-200 hover:-translate-y-0.5",
         wrapperClassName
       )}
     >

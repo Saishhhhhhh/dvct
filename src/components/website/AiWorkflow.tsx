@@ -562,11 +562,6 @@ export function AiWorkflow() {
               ))}
             </div>
           </div>
-
-          <p className="mt-14 text-center font-body text-[12px] text-white/40">
-            Hover any icon to see what happens &middot; Illustrative social
-            media automation architecture
-          </p>
         </div>
       </Container>
     </section>
