@@ -6,6 +6,7 @@ import Link from "next/link";
 import { motion, useReducedMotion, type Variants } from "motion/react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { Button } from "@/components/ui/Button";
 import { AntigravityDots } from "@/components/backgrounds/AntigravityDots";
 import type { ProjectItem } from "@/content/types";
 
@@ -206,26 +207,45 @@ export function WorkCarousel({ projects }: WorkCarouselProps) {
                         animate={stateName}
                         className="mt-8 flex flex-wrap items-center gap-3.5"
                       >
-                        <Link
+                        <Button
                           href={`/work/${project.slug}`}
                           tabIndex={isActive ? 0 : -1}
-                          className="inline-flex h-11 items-center gap-2 rounded-full bg-[var(--color-accent)] px-6 font-body text-[14px] font-semibold text-white transition-colors hover:bg-[var(--color-accent-hover)]"
                         >
                           Explore project
                           <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                        </Link>
+                        </Button>
 
                         {project.websiteUrl ? (
-                          <a
-                            href={project.websiteUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            tabIndex={isActive ? 0 : -1}
-                            className="inline-flex h-11 items-center gap-1.5 rounded-full border border-white/25 px-5 font-body text-[14px] font-semibold text-white transition-colors hover:border-white"
-                          >
-                            Visit site
-                            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                          </a>
+                          <div className="group relative inline-flex shrink-0 rounded-full bg-black/55 p-[3.5px] ring-1 ring-white/15 backdrop-blur-md shadow-[0_6px_22px_rgba(0,0,0,0.28)] transition-transform duration-200 hover:-translate-y-0.5">
+                            <span
+                              aria-hidden="true"
+                              className="pointer-events-none absolute inset-x-5 -top-[1px] h-[1.5px] bg-gradient-to-r from-transparent via-cyan-300/85 to-transparent transition-opacity duration-200 group-hover:opacity-0"
+                            />
+                            <span
+                              aria-hidden="true"
+                              className="pointer-events-none absolute inset-x-7 -top-1 h-2 rounded-full bg-cyan-400/25 blur-sm transition-opacity duration-200 group-hover:opacity-0"
+                            />
+                            <div className="relative flex-1 overflow-hidden rounded-full bg-white/15 p-[1.5px]">
+                              <span
+                                aria-hidden="true"
+                                className="animate-dvct-spin-border pointer-events-none absolute left-1/2 top-1/2 h-[360%] w-[360%] opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                                style={{
+                                  background:
+                                    "conic-gradient(from 0deg, transparent 0deg, transparent 185deg, #38BDF8 240deg, #4285F4 282deg, #9B72CB 318deg, #D96570 345deg, transparent 360deg)",
+                                }}
+                              />
+                              <a
+                                href={project.websiteUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                tabIndex={isActive ? 0 : -1}
+                                className="relative z-10 inline-flex h-11 items-center gap-1.5 rounded-full bg-gradient-to-b from-[#27272C] via-[#17171B] to-[#0F0F12] px-5 font-body text-[14.5px] font-medium tracking-[-0.01em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] transition-all duration-200 group-hover:from-[#2C2C32] group-hover:to-[#121216]"
+                              >
+                                Visit site
+                                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                              </a>
+                            </div>
+                          </div>
                         ) : null}
                       </motion.div>
                     </div>

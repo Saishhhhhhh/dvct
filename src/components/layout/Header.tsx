@@ -8,6 +8,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import * as Accordion from "@radix-ui/react-accordion";
 import { ChevronDown, Menu, X, ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { Button } from "@/components/ui/Button";
 import { KineticGrid } from "@/components/ui/kinetic-grid";
 import { AnimatedServiceIcon } from "@/components/ui/AnimatedServiceIcon";
 import { TechCircuitVisual } from "@/components/ui/TechCircuitVisual";
@@ -96,14 +97,29 @@ export function Header({ services }: HeaderProps) {
               <button
                 type="button"
                 aria-label="Open menu drawer"
-                className={cn(
-                  "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-all duration-200 cursor-pointer",
-                  scrolled
-                    ? "bg-white/95 text-[#0A0A0C] shadow-sm hover:bg-white"
-                    : "bg-white text-[#0A0A0C] shadow-[0_0_0_4px_rgba(255,255,255,0.14)] hover:scale-105"
-                )}
+                className="group relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full bg-black/55 p-[3px] ring-1 ring-white/15 backdrop-blur-md shadow-[0_6px_22px_rgba(0,0,0,0.3)] transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
               >
-                <Menu className="h-5 w-5" aria-hidden="true" />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-2.5 -top-[1px] h-[1.5px] bg-gradient-to-r from-transparent via-cyan-300/85 to-transparent transition-opacity duration-200 group-hover:opacity-0"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-3 -top-1 h-2 rounded-full bg-cyan-400/25 blur-sm transition-opacity duration-200 group-hover:opacity-0"
+                />
+                <span className="pointer-events-none relative flex items-center justify-center overflow-hidden rounded-full bg-white/15 p-[1.5px]">
+                  <span
+                    aria-hidden="true"
+                    className="animate-dvct-spin-border pointer-events-none absolute left-1/2 top-1/2 h-[360%] w-[360%] opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                    style={{
+                      background:
+                        "conic-gradient(from 0deg, transparent 0deg, transparent 185deg, #38BDF8 240deg, #4285F4 282deg, #9B72CB 318deg, #D96570 345deg, transparent 360deg)",
+                    }}
+                  />
+                  <span className="relative z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-b from-[#27272C] via-[#17171B] to-[#0F0F12] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] transition-all duration-200 group-hover:from-[#2C2C32] group-hover:to-[#121216]">
+                    <Menu className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                </span>
               </button>
             </Dialog.Trigger>
 
@@ -299,27 +315,14 @@ export function Header({ services }: HeaderProps) {
           </button>
         </nav>
 
-        {/* Right: Framed Dark Pill CTA with revolving Gemini-palette border on hover */}
-        <div className="group relative shrink-0 overflow-hidden rounded-full border border-white/25 bg-white/10 p-1 backdrop-blur-md">
-          <span
+        {/* Right: Double-bezel Satin Dark Pill CTA */}
+        <Button href="/contact" size="xs" wrapperClassName="hover:translate-y-0">
+          <span>Discuss a project</span>
+          <ArrowRight
+            className="h-3.5 w-3.5 text-white/85 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-white"
             aria-hidden="true"
-            className="animate-dvct-spin-border pointer-events-none absolute left-1/2 top-1/2 h-[260%] w-[260%] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-            style={{
-              background:
-                "conic-gradient(from 0deg, #4285F4, #EA4335, #FBBC05, #34A853, #4285F4)",
-            }}
           />
-          <Link
-            href="/contact"
-            className="relative z-10 inline-flex h-9 items-center justify-center gap-2 rounded-full bg-[#0A0A0C] px-4 font-body text-[13px] font-semibold text-white transition-colors sm:px-5"
-          >
-            <span>Discuss a project</span>
-            <ArrowRight
-              className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
-              aria-hidden="true"
-            />
-          </Link>
-        </div>
+        </Button>
       </div>
 
       {/* Solid Crisp White Mega Menu + Obsidian Kinetic Grid Feature Card */}

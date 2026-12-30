@@ -60,17 +60,9 @@ export function Hero({ company }: HeroProps) {
               </p>
 
               <div className="pointer-events-auto mt-9 flex flex-wrap items-center gap-3.5">
-                <Button href={hero.primaryCta.href} size="lg">
-                  {hero.primaryCta.label}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Button>
-                <Button
-                  href={hero.secondaryCta.href}
-                  variant="secondary-dark"
-                  size="lg"
-                  className="bg-black/45 backdrop-blur-md"
-                >
+                <Button href={hero.secondaryCta.href} size="lg">
                   {hero.secondaryCta.label}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Button>
               </div>
             </div>

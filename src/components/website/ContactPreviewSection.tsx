@@ -6,6 +6,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { ArrowRight, Info } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { Button } from "@/components/ui/Button";
+import AnimatedGradient from "@/components/ui/AnimatedGradient";
 
 const previewEnquirySchema = z.object({
   firstName: z.string().trim().min(2, "Please enter your first name").max(80),
@@ -41,8 +43,32 @@ export function ContactPreviewSection() {
     "w-full rounded-full border border-white/18 bg-white/[0.03] px-5 py-3 font-body text-[14px] text-white placeholder:text-[#A1A1AA] transition-colors focus:border-[var(--color-accent)] focus:outline-none";
 
   return (
-    <section className="bg-[#08080A] py-20 text-white lg:py-28">
-      <Container>
+    <section className="relative isolate overflow-hidden bg-[#08080A] py-20 text-white lg:py-28">
+      <AnimatedGradient
+        config={{
+          preset: "custom",
+          color1: "#070709",
+          color2: "#B91C1C",
+          color3: "#0A0A0D",
+          rotation: 114,
+          proportion: 42,
+          scale: 0.45,
+          speed: 22,
+          distortion: 8,
+          swirl: 48,
+          swirlIterations: 10,
+          softness: 100,
+          offset: 320,
+          shape: "Edge",
+          shapeSize: 22,
+        }}
+        noise={{ opacity: 0.25, scale: 1 }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[1] bg-[#08080A]/45"
+      />
+      <Container className="relative z-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Left Intro */}
           <div className="lg:col-span-5">
@@ -198,13 +224,10 @@ export function ContactPreviewSection() {
               </div>
 
               <div className="flex flex-wrap items-center gap-4 pt-2">
-                <button
-                  type="submit"
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-white px-7 font-body text-[14px] font-semibold text-[#0A0A0C] transition-all hover:bg-[var(--color-soft)] hover:-translate-y-0.5 cursor-pointer"
-                >
+                <Button type="submit">
                   Validate preview
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </button>
+                </Button>
 
                 {previewChecked ? (
                   <p className="font-body text-[13px] text-[var(--color-accent-coral)]">

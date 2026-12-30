@@ -183,7 +183,8 @@
 }
 
 .animate-dvct-spin-border {
-  animation: dvct-spin-border 2.4s linear infinite;
+  animation: dvct-spin-border 1.15s linear infinite;
+  will-change: transform;
 }
 
 .animate-dvct-aurora {

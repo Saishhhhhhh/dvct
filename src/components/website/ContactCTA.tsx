@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { Button } from "@/components/ui/Button";
 
 export function ContactCTA() {
   return (
@@ -20,13 +20,10 @@ export function ContactCTA() {
             </p>
           </div>
           <div className="shrink-0">
-            <Link
-              href="/contact"
-              className="inline-flex h-[54px] items-center justify-center gap-2.5 rounded-[var(--radius-control)] bg-[#0A0A0A] px-8 font-heading text-[15px] font-bold uppercase tracking-[0.04em] text-white transition-transform duration-200 hover:-translate-y-0.5 hover:bg-black"
-            >
+            <Button href="/contact" size="lg">
               Discuss a project
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            </Button>
           </div>
         </div>
       </Container>
