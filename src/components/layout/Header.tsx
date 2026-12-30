@@ -8,7 +8,6 @@ import * as Dialog from "@radix-ui/react-dialog";
 import * as Accordion from "@radix-ui/react-accordion";
 import { ChevronDown, Menu, X, ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { Button } from "@/components/ui/Button";
 import { KineticGrid } from "@/components/ui/kinetic-grid";
 import { AnimatedServiceIcon } from "@/components/ui/AnimatedServiceIcon";
 import { TechCircuitVisual } from "@/components/ui/TechCircuitVisual";
@@ -300,16 +299,26 @@ export function Header({ services }: HeaderProps) {
           </button>
         </nav>
 
-        {/* Right: Framed Dark Pill CTA */}
-        <div className="shrink-0 rounded-full border border-white/25 bg-white/10 p-1 backdrop-blur-md">
-          <Button
+        {/* Right: Framed Dark Pill CTA with revolving Gemini-palette border on hover */}
+        <div className="group relative shrink-0 overflow-hidden rounded-full border border-white/25 bg-white/10 p-1 backdrop-blur-md">
+          <span
+            aria-hidden="true"
+            className="animate-dvct-spin-border pointer-events-none absolute left-1/2 top-1/2 h-[260%] w-[260%] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+            style={{
+              background:
+                "conic-gradient(from 0deg, #4285F4, #EA4335, #FBBC05, #34A853, #4285F4)",
+            }}
+          />
+          <Link
             href="/contact"
-            size="sm"
-            className="h-9 bg-[#0A0A0C] px-4 text-[13px] text-white hover:bg-[var(--color-accent)] sm:px-5"
+            className="relative z-10 inline-flex h-9 items-center justify-center gap-2 rounded-full bg-[#0A0A0C] px-4 font-body text-[13px] font-semibold text-white transition-colors sm:px-5"
           >
             <span>Discuss a project</span>
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Button>
+            <ArrowRight
+              className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </Link>
         </div>
       </div>
 

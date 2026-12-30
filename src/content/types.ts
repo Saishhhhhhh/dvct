@@ -52,6 +52,8 @@ export interface TechnologyGroup {
   description: string;
   items: {
     name: string;
+    icon?: string;
+    fallbackIcon?: "webhook" | "api";
     status: "confirmed" | "candidate";
     note?: string;
   }[];

@@ -4,6 +4,7 @@
 @theme inline {
   --font-heading: var(--font-display), "Plus Jakarta Sans", Helvetica, Arial, sans-serif;
   --font-body: var(--font-sans), "Inter", Helvetica, Arial, sans-serif;
+  --font-hand: var(--font-hand), "Caveat", cursive;
   --color-ink: var(--color-ink);
   --color-navy: var(--color-navy);
   --color-charcoal: var(--color-charcoal);
@@ -170,6 +171,19 @@
   100% {
     transform: translateX(-50%);
   }
+}
+
+@keyframes dvct-spin-border {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.animate-dvct-spin-border {
+  animation: dvct-spin-border 2.4s linear infinite;
 }
 
 .animate-dvct-aurora {

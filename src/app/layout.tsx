@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Plus_Jakarta_Sans, Inter } from "next/font/google";
+import { Plus_Jakarta_Sans, Inter, Caveat } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { contentRepository } from "@/lib/content-repository";
@@ -17,6 +17,13 @@ const inter = Inter({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
+  display: "swap",
+});
+
+const caveat = Caveat({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-hand",
   display: "swap",
 });
 
@@ -39,7 +46,10 @@ export default function RootLayout({
   const projects = contentRepository.getPublishedProjects();
 
   return (
-    <html lang="en" className={`${plusJakarta.variable} ${inter.variable}`}>
+    <html
+      lang="en"
+      className={`${plusJakarta.variable} ${inter.variable} ${caveat.variable}`}
+    >
       <body className="flex min-h-screen flex-col bg-[var(--color-paper)] text-[var(--color-body)]">
         <a href="#main-content" className="skip-link">
           Skip to main content
